@@ -3,22 +3,6 @@ import shutil
 import subprocess
 import gradio as gr
 
-# Modern Chain Imports
-from langchain_classic.chains import create_retrieval_chain
-from langchain_classic.chains.combine_documents import create_stuff_documents_chain
-
-# Core Utilities
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.document_loaders import PyPDFLoader
-from langchain_community.vectorstores import Chroma
-from langchain_core.prompts import MessagesPlaceholder, ChatPromptTemplate
-
-# from langchain.chains.history_aware_retriever import create_history_aware_retriever
-
-# Gemini & Google AI Imports
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
-from langchain_google_genai import ChatGoogleGenerativeAI
-
 # Get the directory of the current module
 module_directory = os.path.dirname(os.path.abspath(__file__))
 
@@ -27,16 +11,21 @@ class DocumentProcessor:
     def __init__(self, document_paths, token):
         self.document_paths = document_paths
         
+        # Lazy import for init
+        from langchain_google_genai import ChatGoogleGenerativeAI
 
+        # Check API Key
+        if "GOOGLE_API_KEY" not in os.environ:
+             # Try to find it broadly or warn
+             pass
 
-        os.environ["GOOGLE_API_KEY"] = "AIzaSyDlx3vUyWm0RObRtAqWizGbA28vxI4LkMo"
         # self.load_documents([r"E:\FreeLance\download\tmp_doc.pdf"])
         self.persist_directory = './docs/chroma/'
         # self.vectordb = None
 
 
         self.llm = ChatGoogleGenerativeAI(
-            model="gemini-3-pro-preview",
+            model="gemini-1.5-pro", # Updated to a stable model name
             temperature=1.5,
             max_tokens=None,
             timeout=None,
@@ -47,12 +36,14 @@ class DocumentProcessor:
         self.document_paths = file_paths
         self.docs = []
         # FIX: Load ALL uploaded files, not just the first one
+        from langchain_community.document_loaders import PyPDFLoader
         for path in self.document_paths:
             loader = PyPDFLoader(path)
             self.docs.extend(loader.load())
         print('Document Loaded Successfully!')
 
     def split_documents(self):
+        from langchain_text_splitters import RecursiveCharacterTextSplitter
         text_splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=80)
         # text_splitter = RecursiveCharacterTextSplitter(chunk_size=1500, chunk_overlap=150)
         self.splits = text_splitter.split_documents(self.docs)
@@ -77,6 +68,9 @@ class DocumentProcessor:
 
     def create_embeddings(self):
         # embeddings = HuggingFaceEmbeddings()
+        from langchain_google_genai import GoogleGenerativeAIEmbeddings
+        from langchain_community.vectorstores import Chroma
+        
         embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
         self.vectordb_doc = Chroma.from_documents(
             documents=self.splits,
@@ -102,6 +96,9 @@ class DocumentProcessor:
             return "I apologies, I don't know the answer"
 
     def document_chain(self):
+        from langchain_core.prompts import ChatPromptTemplate
+        from langchain_classic.chains.combine_documents import create_stuff_documents_chain
+        
         prompt = ChatPromptTemplate.from_template("""
         ### System Instructions
         - You are a school administrator, you have to help students, parents and prospective customers.
@@ -130,6 +127,8 @@ class DocumentProcessor:
 
 
     def reterival_chain(self, document_chain, document_embeddings):
+        from langchain_classic.chains import create_retrieval_chain
+        
         retriever = document_embeddings.as_retriever()
         retrieval_chain = create_retrieval_chain(retriever, document_chain)
         return retrieval_chain

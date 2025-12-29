@@ -3,7 +3,8 @@
     {
       "source": ".",
       "codebase": "default",
-      "ignore": ["venv", ".git", "firebase.json", "**/.*", "**/node_modules"]
+      "ignore": ["venv", ".git", "firebase.json", "**/.*", "**/node_modules"],
+      "runtime": "python311"
     }
   ]
 }
