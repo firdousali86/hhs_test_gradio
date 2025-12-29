@@ -29,8 +29,7 @@ class DocumentProcessor:
         
 
 
-        if "GOOGLE_API_KEY" not in os.environ:
-            raise ValueError("GOOGLE_API_KEY environment variable not set. Please set it before running.")
+        os.environ["GOOGLE_API_KEY"] = "AIzaSyDlx3vUyWm0RObRtAqWizGbA28vxI4LkMo"
         # self.load_documents([r"E:\FreeLance\download\tmp_doc.pdf"])
         self.persist_directory = './docs/chroma/'
         # self.vectordb = None
