@@ -3,6 +3,14 @@ import shutil
 import subprocess
 import gradio as gr
 
+# FIX: ChromaDB requires modern SQLite. Inject pysqlite3 if needed.
+try:
+    __import__('pysqlite3')
+    import sys
+    sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')
+except ImportError:
+    pass
+
 # Get the directory of the current module
 module_directory = os.path.dirname(os.path.abspath(__file__))
 
@@ -18,9 +26,13 @@ class DocumentProcessor:
         if "GOOGLE_API_KEY" not in os.environ:
              # Try to find it broadly or warn
              pass
+        
+        # FIX: Initialize variable to avoid AttributeError
+        self.vectordb_doc = None
 
         # self.load_documents([r"E:\FreeLance\download\tmp_doc.pdf"])
-        self.persist_directory = './docs/chroma/'
+        # Use /tmp for Cloud Run compatibility (writable)
+        self.persist_directory = '/tmp/chroma/'
         # self.vectordb = None
 
 
@@ -31,6 +43,8 @@ class DocumentProcessor:
             timeout=None,
             max_retries=2,
         )
+
+
 
     def load_documents(self, file_paths):
         self.document_paths = file_paths
@@ -145,6 +159,10 @@ print('')
 
 def upload_file(files, processor):
     try:
+        if not files:
+            gr.Warning("No files received.")
+            return
+
         file_paths = [file.name for file in files]
 
         processor.load_documents(file_paths)
@@ -155,7 +173,8 @@ def upload_file(files, processor):
     except Exception as e:
         # Handle any exceptions that occur during execution
         print(f"An error occurred: {e}")
-        gr.Warning("Upload File(s) Again!")
+        # SHOW THE ACTUAL ERROR TO THE USER
+        gr.Warning(f"Error: {str(e)}")
     # return doc_embeddings
     # print(file_paths)
 
