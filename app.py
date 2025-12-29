@@ -2,6 +2,7 @@ import os
 import shutil
 import subprocess
 import gradio as gr
+import uuid
 
 # FIX: ChromaDB requires modern SQLite. Inject pysqlite3 if needed.
 try:
@@ -46,7 +47,7 @@ class DocumentProcessor:
 
 
 
-import uuid
+
 
     def load_documents(self, file_paths):
         self.document_paths = file_paths
