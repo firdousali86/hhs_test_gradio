@@ -46,6 +46,8 @@ class DocumentProcessor:
 
 
 
+import uuid
+
     def load_documents(self, file_paths):
         self.document_paths = file_paths
         self.docs = []
@@ -76,14 +78,23 @@ class DocumentProcessor:
 
     def delete_embeddings(self):
         # FIX: Simple Windows-friendly directory removal
-        if os.path.isdir(self.persist_directory):
-            print('Cleaning up old database...')
-            shutil.rmtree(self.persist_directory, ignore_errors=True)
+        if self.persist_directory and os.path.isdir(self.persist_directory):
+            print(f'Cleaning up old database at {self.persist_directory}...')
+            try:
+                shutil.rmtree(self.persist_directory, ignore_errors=True)
+            except Exception as e:
+                print(f"Error cleaning up: {e}")
 
     def create_embeddings(self):
         # embeddings = HuggingFaceEmbeddings()
         from langchain_google_genai import GoogleGenerativeAIEmbeddings
         from langchain_community.vectorstores import Chroma
+        
+        # FIX: Generate a UNIQUE directory for this session to avoid locking errors
+        unique_id = str(uuid.uuid4())
+        self.persist_directory = f'/tmp/chroma_{unique_id}/'
+        
+        print(f"Creating new database at {self.persist_directory}")
         
         embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
         self.vectordb_doc = Chroma.from_documents(
