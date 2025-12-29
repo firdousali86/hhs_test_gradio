@@ -37,7 +37,7 @@ class DocumentProcessor:
 
 
         self.llm = ChatGoogleGenerativeAI(
-            model="gemini-pro", # Fallback to standard stable model
+            model="gemini-2.5-flash", # Latest functional model
             temperature=0.7,
             max_tokens=None,
             timeout=None,
