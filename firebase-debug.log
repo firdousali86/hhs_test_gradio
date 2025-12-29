@@ -1,0 +1,32 @@
+[debug] [2025-12-29T16:24:47.024Z] ----------------------------------------------------------------------
+[debug] [2025-12-29T16:24:47.027Z] Command:       /Users/Mac/.nvm/versions/node/v22.12.0/bin/node /Users/Mac/.nvm/versions/node/v22.12.0/bin/firebase deploy --only functions
+[debug] [2025-12-29T16:24:47.027Z] CLI Version:   15.1.0
+[debug] [2025-12-29T16:24:47.027Z] Platform:      darwin
+[debug] [2025-12-29T16:24:47.027Z] Node Version:  v22.12.0
+[debug] [2025-12-29T16:24:47.028Z] Time:          Mon Dec 29 2025 21:24:47 GMT+0500 (Pakistan Standard Time)
+[debug] [2025-12-29T16:24:47.028Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-12-29T16:24:48.039Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-12-29T16:24:48.039Z] > authorizing via signed-in user (firdous.ali.tp@gmail.com)
+[debug] [2025-12-29T16:24:48.039Z] [iam] checking project test-cloud-functions-88fa0 for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]
+[debug] [2025-12-29T16:24:48.040Z] Checked if tokens are valid: true, expires at: 1767029000084
+[debug] [2025-12-29T16:24:48.040Z] Checked if tokens are valid: true, expires at: 1767029000084
+[debug] [2025-12-29T16:24:48.041Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/test-cloud-functions-88fa0:testIamPermissions [none]
+[debug] [2025-12-29T16:24:48.041Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/test-cloud-functions-88fa0:testIamPermissions x-goog-quota-user=projects/test-cloud-functions-88fa0
+[debug] [2025-12-29T16:24:48.041Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/test-cloud-functions-88fa0:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2025-12-29T16:24:52.654Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/test-cloud-functions-88fa0:testIamPermissions 200
+[debug] [2025-12-29T16:24:52.654Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/test-cloud-functions-88fa0:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2025-12-29T16:24:52.654Z] Checked if tokens are valid: true, expires at: 1767029000084
+[debug] [2025-12-29T16:24:52.654Z] Checked if tokens are valid: true, expires at: 1767029000084
+[debug] [2025-12-29T16:24:52.654Z] >>> [apiv2][query] POST https://iam.googleapis.com/v1/projects/test-cloud-functions-88fa0/serviceAccounts/test-cloud-functions-88fa0@appspot.gserviceaccount.com:testIamPermissions [none]
+[debug] [2025-12-29T16:24:52.654Z] >>> [apiv2][body] POST https://iam.googleapis.com/v1/projects/test-cloud-functions-88fa0/serviceAccounts/test-cloud-functions-88fa0@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[debug] [2025-12-29T16:24:58.168Z] <<< [apiv2][status] POST https://iam.googleapis.com/v1/projects/test-cloud-functions-88fa0/serviceAccounts/test-cloud-functions-88fa0@appspot.gserviceaccount.com:testIamPermissions 200
+[debug] [2025-12-29T16:24:58.168Z] <<< [apiv2][body] POST https://iam.googleapis.com/v1/projects/test-cloud-functions-88fa0/serviceAccounts/test-cloud-functions-88fa0@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[info] 
+[info] === Deploying to 'test-cloud-functions-88fa0'...
+[info] 
+[info] i  deploying functions 
+[debug] [2025-12-29T16:24:58.170Z] Checked if tokens are valid: true, expires at: 1767029000084
+[debug] [2025-12-29T16:24:58.170Z] Checked if tokens are valid: true, expires at: 1767029000084
+[debug] [2025-12-29T16:24:58.170Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/test-cloud-functions-88fa0/services/cloudresourcemanager.googleapis.com [none]
+[debug] [2025-12-29T16:24:58.170Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/test-cloud-functions-88fa0/services/cloudresourcemanager.googleapis.com x-goog-quota-user=projects/test-cloud-functions-88fa0
