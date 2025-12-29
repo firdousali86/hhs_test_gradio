@@ -37,8 +37,8 @@ class DocumentProcessor:
 
 
         self.llm = ChatGoogleGenerativeAI(
-            model="gemini-1.5-pro", # Updated to a stable model name
-            temperature=1.5,
+            model="gemini-pro", # Fallback to standard stable model
+            temperature=0.7,
             max_tokens=None,
             timeout=None,
             max_retries=2,
@@ -194,7 +194,8 @@ def echo(message, history, processor):
 
     except Exception as e:
         print(f"An error occurred: {e}")
-        return "An error occurred while processing your request."
+        # SHOW THE ACTUAL ERROR TO THE USER in the chat
+        return f"System Error: {str(e)}"
 
 def upload_warning():
     gr.Warning("Upload PDF File(s) First!")
