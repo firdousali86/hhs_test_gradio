@@ -182,7 +182,7 @@ def upload_warning():
     gr.Warning("Upload PDF File(s) First!")
 
 
-def main():
+def create_demo():
     css = """
     .container {
         height: 90vh;
@@ -230,10 +230,15 @@ def main():
                                  examples=["Explain this concept", "what is summary of document", "create notes"])
 
                 gr.Markdown("* Note: The answers can be incorrect, However they can be enhanced")
+    return demo
 
-    demo.launch(theme = "ocean", share = True)
+def main():
+    demo = create_demo()
+    # Cloud Run passes the port in the PORT environment variable
+    port = int(os.environ.get("PORT", 8080))
+    # server_name="0.0.0.0" is required for the container to be accessible
+    demo.launch(server_name="0.0.0.0", server_port=port, theme="ocean")
 
 
 if __name__ == "__main__":
-
     main()
